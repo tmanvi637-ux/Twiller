@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState} from "react";
 import { Link, useNavigate } from "react-router-dom";
 import twitterimg from "../../image/twitter.jpeg";
 import TwitterIcon from "@mui/icons-material/Twitter";
@@ -26,19 +26,18 @@ const Signup = () => {
         name: name,
         email: email,
       };
-      fetch("http://localhost:5000/register", {
+         fetch("http://localhost:5000/register", {
         method: "POST",
-        headers: {
-          "content-type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(user),
       })
         .then((res) => res.json())
         .then((data) => {
-          if (data.acknowledged) {
-            console.log(data);
-            navigate("/");
-          }
+          if (data.acknowledged) navigate("/");
+        })
+        .catch((err) => {
+          console.error("Backend error:", err);
+          alert("Failed to connect to backend.");
         });
     } catch (error) {
       seterror(error.message);
@@ -65,7 +64,7 @@ const Signup = () => {
           <div className="">
             <TwitterIcon className="Twittericon" style={{ color: "skyblue" }} />
             <h2 className="heading">Happening now</h2>
-            <div class="d-flex align-items-sm-center">
+            <div className="d-flex align-items-sm-center">
               <h3 className="heading1"> Join twiller today</h3>
             </div>
             {error && <p className="errorMessage">{error}</p>}

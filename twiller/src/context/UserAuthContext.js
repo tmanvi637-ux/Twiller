@@ -1,65 +1,54 @@
+// UserAuthContext.js
 import { createContext, useContext, useEffect, useState } from "react";
 import {
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    onAuthStateChanged,
-    signOut,
-    GoogleAuthProvider,
-    signInWithPopup,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut,
+  GoogleAuthProvider,
+  signInWithPopup,
 } from "firebase/auth";
-import { auth } from "./firbase";
+import { auth } from "./firbase"; // ✅ fixed filename
 
- const userAuthContext = createContext();
+const UserAuthContext = createContext();
 
-export function UserAuthContextProvider( props ) {
-    const [user, setUser] = useState({});
+export function UserAuthContextProvider({ children }) {
+  const [user, setUser] = useState(null);
 
-    function logIn(email, password) {
-        return signInWithEmailAndPassword(auth, email, password);
-    }
-    function signUp(email, password) {
-        
-         createUserWithEmailAndPassword(auth, email, password)
-         .then((userCredential) => {
-            // Signed up 
-            const user = userCredential.user;
-            // ...
-          })
-          .catch((error) => {
-            const errorCode = error.code;
-            const errorMessage = error.message;
-            console.log(errorCode,errorMessage)
-            // ..
-          });
-    }
-    function logOut() {
-        return signOut(auth);
-    }
-    function googleSignIn() {
-        const googleAuthProvider = new GoogleAuthProvider();
-        return signInWithPopup(auth, googleAuthProvider);
-    }
+  // ✅ Return the promises directly so they can be awaited
+  const logIn = (email, password) => {
+    return signInWithEmailAndPassword(auth, email, password);
+  };
 
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentuser) => {
-            console.log("Auth", currentuser);
-            setUser(currentuser);
-        });
+  const signUp = (email, password) => {
+    return createUserWithEmailAndPassword(auth, email, password);
+  };
 
-        return () => {
-            unsubscribe();
-        };
-    }, []);
+  const logOut = () => {
+    return signOut(auth);
+  };
 
-    return (
-        <userAuthContext.Provider
-            value={{ user, logIn, signUp, logOut, googleSignIn }}
-        >
-            {props.children}
-        </userAuthContext.Provider>
-    );
+  const googleSignIn = () => {
+    const googleAuthProvider = new GoogleAuthProvider();
+    return signInWithPopup(auth, googleAuthProvider);
+  };
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      console.log("Auth state changed:", currentUser);
+      setUser(currentUser);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  return (
+    <UserAuthContext.Provider value={{ user, logIn, signUp, logOut, googleSignIn }}>
+      {children}
+    </UserAuthContext.Provider>
+  );
 }
-// export default UserAuthContextProvider
+
 export function useUserAuth() {
-    return useContext(userAuthContext);
+  return useContext(UserAuthContext);
 }

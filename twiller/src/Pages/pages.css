@@ -25,3 +25,99 @@
     text-align: center;
     font-size: 30px;
 }
+
+/* Notification Toggle Section */
+.notification-toggle {
+  display: flex;
+  justify-content: flex-end;
+  margin: 20px 30px 0 0;
+}
+
+.toggle-btn {
+  background-color: var(--twitter-color);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(29, 161, 242, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Hover and Click Animations */
+.toggle-btn:hover {
+  background-color: #1a91da;
+  transform: scale(1.03);
+  box-shadow: 0 4px 10px rgba(29, 161, 242, 0.4);
+}
+
+.toggle-btn:active {
+  transform: scale(0.98);
+  background-color: #198fce;
+}
+
+/* When notifications are disabled (optional alternate look) */
+.toggle-btn.disabled {
+  background-color: gray;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-btn.disabled:hover {
+  background-color: #6c757d;
+  transform: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .notification-toggle {
+    justify-content: center;
+    margin: 15px 0;
+  }
+
+  .toggle-btn {
+    width: 80%;
+    font-size: 14px;
+    padding: 12px;
+  }
+}
+.notificationList {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.notificationItem {
+  background-color: #f7f9f9;
+  border: 1px solid #e6ecf0;
+  border-radius: 10px;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  transition: background 0.2s;
+}
+
+.notificationItem:hover {
+  background-color: #e8f5fe;
+}
+
+.time {
+  display: block;
+  font-size: 12px;
+  color: gray;
+  margin-top: 5px;
+}
+
+.clearBtn {
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+.clearBtn:hover {
+  background-color: #d9363e;
+}

@@ -1,4 +1,4 @@
-import React, { useState,useContext } from "react";
+import React, { useState } from "react";
 import twitterimg from "../../image/twitter.jpeg";
 import TwitterIcon from "@mui/icons-material/Twitter";
 import GoogleButton from "react-google-button";
@@ -6,7 +6,7 @@ import { useNavigate, Link } from "react-router-dom";
 import "./login.css";
 import { useUserAuth } from "../../context/UserAuthContext";
 const Login = () => {
-  const [email, seteamil] = useState("");
+   const [email, setemail] = useState("");
   const [password, setpassword] = useState("");
   const [error, seterror] = useState("");
   const navigate = useNavigate();
@@ -41,13 +41,13 @@ const Login = () => {
           <div className="form-box">
             <TwitterIcon style={{ color: "skyblue" }} />
             <h2 className="heading">Happening now</h2>
-            {error && <p>{error.message}</p>}
+            {error && <p>{error}</p>}
             <form onSubmit={handlesubmit}>
               <input
                 type="email"
                 className="email"
                 placeholder="Email address"
-                onChange={(e) => seteamil(e.target.value)}
+                onChange={(e) => setemail(e.target.value)}
               />
               <input
                 type="password"
